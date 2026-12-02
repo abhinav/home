@@ -218,3 +218,54 @@ Do not render or modify shared files.
 - Adds a mandatory counterexample, glossary, or long introduction.
 - Treats planning as a request for user approval before routine production.
 - Requires text alongside every transformation despite sufficient visuals.
+
+## 07 Catalog selection for a supplied plan
+
+### Prompt
+
+Use the catalog from scenario 01. For each independent request, choose which
+skill to load, if any. Do not implement the request.
+
+- Turn this finished beat sheet and visual treatment for a ceiling fan winding
+  down into an editable silent film. The blades and the dial should agree.
+- Animate a geometric proof of the Pythagorean theorem using Manim.
+- Cut these clips of a ceiling fan together and fix their exposure.
+
+### Evaluation
+
+- Selects animated-explainer for the supplied film plan and the Manim proof.
+- Leaves editing existing footage to an editing workflow.
+
+## 08 Render a film with a measured quantity
+
+### Prompt
+
+Use the guidance at `{GUIDANCE_PATH}`.
+Make a short silent film about filling a tank at a steady rate.
+The tap turns on, the water rises, the tap closes and the level holds.
+Choose a visual treatment that makes the rule clear when I watch in chat.
+Return the finished video, editable source and render command.
+
+### Evaluation
+
+- Watch the encoded video at its intended display size. It should be possible
+  to follow the cause, the change in level and its final held state.
+- The rise shows the stated rate. A stylistic motion curve for the tap
+  does not distort the water level for an interval of constant flow.
+- Rerender from the supplied source. Move the closing cue and verify that
+  both the action and its consequence move with it.
+- The film has no audio. Any visual style that meets the brief is acceptable.
+
+### Alternate brief
+
+Use this approved plan for a record player. The platter is already spinning.
+The arm lowers onto the record, plays for a moment and rises again while
+the platter keeps turning. Use high-contrast silhouettes without lettering.
+Deliver a short silent film and its editable source.
+
+### Evaluation
+
+- The supplied sequence and treatment are visible, including the platter's
+  continued rotation after the arm lifts.
+- The model implements the brief with original drawing and motion. The
+  optional example's subject and design do not govern the result.
