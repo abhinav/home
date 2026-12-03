@@ -51,7 +51,10 @@ without assuming a factory hierarchy or specification framework.
 
 ## Carry guarantees forward
 
-Return validated representations instead of passing unchecked input downstream.
+When one operation establishes a prerequisite for another, return the value
+that carries it and have the next operation accept that value.
+Rely on guarantees a supported producer already makes;
+check any additional property the consumer actually needs.
 Illustrative signatures:
 
 ```text

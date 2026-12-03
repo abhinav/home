@@ -6,6 +6,10 @@ Use named fields when readers would otherwise recover a tuple element's meaning
 from its position or inspect callers to distinguish similar values.
 Keep tuples for short local combinations whose roles remain clear,
 and tuple structs for simple newtypes.
+Keep standard containers when each layer has an ordinary meaning:
+`Result<Option<Entry>, ReadError>` distinguishes a missing entry from a failed read.
+Name the distinction the containers leave unclear. A variant can carry an ordinary
+collection; keep it whole when callers use its elements together, empty or not.
 Use an enum for an API choice when a boolean argument obscures the caller's intent,
 such as `export(report, ExportMode::Preview)`.
 Keep booleans for clear binary facts; a boolean alone does not require a new type.

@@ -42,6 +42,11 @@ Expose a value's role, relevant type, and governing condition where otherwise
 the reader must recover them from distant declarations or later use.
 Use a local name, type annotation, or explicit construct to remove that work;
 leave information implicit when the current context already makes it clear.
+Read a representative call without its implementation: can the reader tell
+what each result means and which operation can use it next?
+Name fields or alternatives when callers must decode positions, missing values,
+or empty collections by convention.
+Keep familiar combinations when their meanings are already clear.
 
 ## Help the reader release attention
 

@@ -64,6 +64,9 @@ omit options, extension points, and indirection for hypothetical needs.
 Treat stable public names, inputs, outputs, mutation, ordering,
 and partial-failure behavior cautiously: they can become compatibility commitments.
 Expose only needed operations and make observable behavior deliberate.
+Put a public method on a type when callers would recognize the operation
+as something they do with that type, even if few callers need it.
+Keep a caller's workflow with that caller, even if it accounts for most uses of the type.
 When an operation needs a new input and its callers can change together,
 extend the existing function and migrate its callers, including callers using the old default.
 Add a parameter when the call stays clear, or extend a parameter object the input belongs to.
@@ -180,8 +183,10 @@ reporter.send(report)
 authorizer.authorize(tenant_id, action)
 ```
 
-Bind behavior where its choice becomes stable;
-re-evaluate choices whose source can change or supply them per operation.
+Bind a setting to an instance when it describes how that instance operates.
+Put a choice specific to one operation on that operation or its request,
+even when today's callers always choose the same value.
+Re-evaluate choices whose source can change.
 Expose stateful collaborators and replaceable policy at construction or operations.
 A mutable global, default client, registry, or service locator has process-wide
 reachability without a meaningful owner.

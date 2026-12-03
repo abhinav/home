@@ -7,7 +7,9 @@ Extend the request struct if the input belongs there.
 Otherwise keep a few clear arguments positional, or group related inputs in a struct
 when the call becomes hard to read or the set of optional inputs is likely to grow.
 Keep the old function signature when a supported interface or compatibility commitment requires it.
-Use result objects for several outputs or likely growth in optional outputs.
+Use a result struct when its field names distinguish outputs callers could
+confuse, or when the set of optional outputs is likely to grow.
+Keep idiomatic results such as `(value, ok)` when they convey the whole outcome.
 Do not count `context.Context` when judging too many parameters,
 or `error` when judging too many results.
 

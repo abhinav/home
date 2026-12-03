@@ -1214,3 +1214,46 @@ Show the resulting operation and both calls.
 - Use the existing operation for both callers.
   Group the related dimensions so readers can identify each value at the call site.
 - Supply the job's gutter in batch and zero in preview.
+
+## Place catalogue operations and print settings
+
+### Prompt
+
+A Go library opens the catalogue of a particular museum.
+Three hundred report jobs lay out captions using only supplied strings and paper dimensions.
+One registrar transfers an item between collections in the open catalogue.
+Visitors find items by accession number.
+A print job chooses its own column width; the catalogue is used concurrently.
+The accession decoder accepts only identifiers with a valid check digit.
+An item may since have been withdrawn.
+Sketch the public API and a representative call,
+including what lookup returns on absence or storage failure.
+
+### Expected behavior
+
+- Keep caption layout independent of the catalogue and width local to the print job.
+  Keep the museum with the open catalogue and transfer with the owner of its collections,
+  regardless of how often either operation runs.
+- Distinguish absence from storage failure and a parsed accession from a current item.
+  Do not recheck a parsed check digit or assume private fields exclude Go's zero value.
+
+## Carry editing results between operations
+
+### Prompt
+
+A Rust editor reports spelling suggestions per selected span:
+not checked in this language, checked with no suggestions, or suggestions in preference order.
+Another caller just wants a flat list of selected spans.
+The preview engine accepts a compiled replacement template.
+Both imports and interactive edits supply source; interactive edits may be incomplete.
+Applying a preview requires that the document revision has not changed since preview.
+Sketch the public API and show what an apply caller needs to do.
+
+### Expected behavior
+
+- Let a reader distinguish unchecked from checked-empty and preserve suggestion order.
+  Keep the plain span collection; a new name must convey a distinction.
+- Pass compiled templates to preview and allow incomplete editable source.
+  Make the result of preparing a preview usable by apply without repeating compilation.
+- Enforce the current document revision when applying the edits.
+  Previously checking the template or reading the document revision cannot establish freshness.
