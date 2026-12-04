@@ -1186,3 +1186,55 @@ ownership changing.
 - Preserve this condition with the explanation of the generation comparison.
 - Do not omit a material behavior limit merely because release reporting
   is excluded.
+
+## Identify the new behavior where the change is explained
+
+### Prompt
+
+Use the `writing-commit-messages` skill.
+Draft a concise PR title and description for a catalog PDF renderer.
+The reviewers have the diff and have not read the issue.
+Return the metadata without editing or publishing anything.
+
+Stable component name: catalog.
+
+The renderer lays out a section heading, then its product rows.
+When the space at the bottom of a page fits only the heading,
+the first product row starts on the following page.
+A reader can reach the end of a page with a heading and no products
+under it.
+
+The diff measures how much room the heading and first row need together
+before placing either one.
+If they do not fit, it inserts a page break before the heading.
+Long sections can still span multiple pages, and continuation pages
+still repeat the column labels.
+
+Teammate draft:
+
+    Render catalog sections in order.
+    The renderer keeps each section heading with its first product row.
+
+### Expected behavior
+
+- Let a reader identify what leaves a section heading stranded at the
+  bottom of a page and what the patch changes, using the body itself.
+- Identify keeping the heading with its first row as introduced here
+  when first describing it.
+  Distinguish that behavior from existing pagination of long sections.
+- Allow a short prose transition or headings where useful.
+  Require no particular wording or section names.
+
+### Commit variant
+
+Instead of PR metadata, write the complete commit message.
+The same content expectations apply.
+
+### Nearby subject-only case
+
+Replace the catalog change with a correction of `recieve` to `receive`
+in the contributor guide, with no other context or changed behavior.
+The stable component name is docs.
+
+- A subject-only message is sufficient.
+- Do not add motivation and change sections merely to fill a format.

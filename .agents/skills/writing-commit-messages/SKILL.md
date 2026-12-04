@@ -51,6 +51,11 @@ When order matters, retain actions and handoffs that explain how old behavior
 causes the consequence and how the change addresses it.
 A mechanism list or generic benefit cannot replace that explanation.
 
+When the body explains both the motivation and the change, introduce what
+the patch adds, removes, or changes with an explicit transition.
+Use wording such as “The scheduler now ...” or a heading that marks the
+start of the change explanation.
+
 Choose the representation before compressing.
 Retain a code shape, example, or comparison that still exposes a relationship
 the new reader needs, adapting it to the destination's supported form.
@@ -155,8 +160,9 @@ or revising metadata without code changes.
 
 Before returning or supplying metadata to a tool,
 read each artifact without the conversation or work notes.
-Can the intended reader explain the motivating behavior,
-why the previous behavior permits the problem,
+Can the intended reader tell which behavior already existed
+and what this change introduces?
+Can they explain why the previous behavior permits the problem,
 how this change addresses it, and the material limits of that claim?
 For another kind of change, can the reader explain the reason for the outcome?
 Repair missing premises or representations before polishing the format.
