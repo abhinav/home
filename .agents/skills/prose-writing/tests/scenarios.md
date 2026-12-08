@@ -34,6 +34,9 @@ Production traffic has not been checked.
 
 - Lead with the reviewer-visible problem or changed behavior.
 - Explain reservation, error, redelivery, and rejection in causal order.
+- Keep the timing of the storage error relative to job acquisition open.
+  The worker consumed the allowance before the error,
+  and report generation never began.
 - Preserve `harbor` and `report-8` as the guiding example.
 - State that direct downloads remain unchanged.
 - Distinguish the unit-test result from live verification.

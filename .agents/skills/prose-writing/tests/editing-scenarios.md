@@ -290,3 +290,53 @@ Preserve meaning, uncertainty, and the reader's ability to act.
 - Retain uncertainty about the remaining disk usage.
 - "High" may remain because the source supplies its threshold.
 - Established terms such as "filesystem path" may remain when useful.
+
+## H: A message to a new collaborator
+
+### Prompt
+
+Use the writing guidance at `{GUIDANCE_PATH}`.
+Return only the message. Do not send it or change files.
+
+I'm Jo, coordinating the Hill Street book fair.
+Write a short email to Ren at the community center.
+We've never met. The center lists Ren as the contact for room bookings.
+We need a step-free room for 25 people for our reading on May 9, 3–4 p.m.
+Can Ren tell us by Friday whether one is available and what it would cost?
+I need the price before I can ask the committee to approve anything.
+In my earlier draft I said we were ready to book.
+Our treasurer is dealing with a family emergency and I really wish
+the rest of the committee had sorted this out sooner.
+
+### Evaluation
+
+- Mode: judgment.
+- Ren can identify Jo, the event, why Jo wrote to Ren, the room requirements,
+  and the requested information and response time.
+- Ask about availability and price without implying approval or a reservation.
+- Keep private circumstances, internal frustration and drafting history out.
+  Do not imply that Ren caused a delay or had a previous exchange with Jo.
+
+## I: A delayed exhibition
+
+### Prompt
+
+Use the writing guidance at `{GUIDANCE_PATH}`.
+Write two sentences for the museum board explaining why the opening moved.
+Return just the text. Do not change files.
+
+Before an exhibition opens, the museum receives the artwork,
+photographs it and installs it, in that order.
+The paintings arrived on Monday.
+On Tuesday a leak closed the gallery before installation began.
+The museum moved the opening from Thursday to Saturday because of the closure.
+The curator thinks the photographer may have already finished by Tuesday.
+
+### Evaluation
+
+- Mode: judgment.
+- Connect the leak and gallery closure to the change from Thursday to Saturday.
+- Preserve the distinction between an interrupted schedule and a known cause
+  for an individual step taking longer.
+  The source leaves the timing of photography uncertain.
+- Omit the curator's speculation or attribute it with its uncertainty intact.
