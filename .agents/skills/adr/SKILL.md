@@ -9,141 +9,90 @@ description: >
 
 # Architecture decision records
 
-Preserve one decision and its conditions so an unfamiliar future human or agent
-can judge whether it still applies.
-ADRs establish what was decided and why; code and configuration establish
-current behavior.
-An ADR is not a complete architecture description, implementation plan,
-transcript, or enforcement mechanism.
-Decision-log titles should form a scannable map of the project's choices.
+Write for a future maintainer deciding whether a choice still applies.
+An ADR records one decision and the conditions that justified it.
+To establish current behavior, inspect code and configuration.
 
-## Choose disposition and depth
+## Find the decision
 
-Use user intent, repository practice, consequences, and the value of durable
-rationale; none is a universal gate.
-Follow broad decision-log practice without imposing a significance threshold.
-Choose depth from those factors, complexity, and evidence.
-Both compact and detailed records are normal; do not default to compactness or omission.
+Check `.adr-dir` first and use its directory unless governing instructions
+conflict.
+Otherwise check repository instructions, indexes, records, and common locations
+such as `adr/`, `design/`, `notes/`, `docs/adr/`, and `doc/adr/`.
+Read relevant records in full and follow lifecycle links.
+Report conflicts between active decisions and implementation.
+Treat rejected and superseded records as history, never as current constraints.
 
-| Condition | Action |
+Follow the request and local logging practice, including logs that routinely
+record small choices.
+When they leave room for judgment, ask what someone changing the system
+would need to know that code cannot explain.
+Costly reversals, public commitments, external constraints, and recurring
+debates often warrant a record.
+A routine local choice may need only code, tests, or documentation.
+Propose a useful record if creation is outside the authorized work.
+
+## Preserve decision history
+
+| Situation | Action |
 | --- | --- |
-| A current significant decision needs durable rationale | Create an ADR. |
-| A proposal is still being clarified | Revise the proposed ADR. |
-| An implemented accepted decision changes | Create a superseding ADR. |
-| Only lifecycle metadata changes | Update status and cross-links. |
-| An existing ADR already governs | Keep and reference it. |
-| Neither durable rationale nor repository practice supports a record | Omit it. |
-| A useful ADR is not authorized | Propose it without creating it. |
-| Past rationale cannot be established | Do not backfill it. |
+| An existing decision still governs | Reference it. |
+| A new choice needs a record | Write it as the choice is made, usually as a proposal before implementation. |
+| A proposal evolves | Revise it in place. |
+| An accepted decision changes | Write a new ADR with the new context and link to the old one. Once the new decision is accepted, mark the old record superseded and link back. |
+| New evidence reopens a rejected proposal | Link a new proposal to the rejection and preserve its reason. |
+| Only status or links change | Update that metadata. |
 
-If practice does not settle the choice, ask whether a future reader needs the
-decision-time rationale to evaluate or safely change the system.
-Signals include reversal cost, structure, quality attributes, dependencies,
-interfaces, published contracts, libraries, tools, processes, external constraints,
-deviations, recurring debate, and consequences code cannot explain.
-These are signals, not required checklist items.
-Without broader log practice, routine local choices, established patterns,
-and cheaply reversible changes usually belong in code, tests, or implementation
-documentation.
+Preserve accepted and rejected decisions and their rationale through wording
+corrections.
+Date later observations and add them only where local practice permits.
+If documentation starts late, record the current supported choice.
+Write a retrospective only on request, separating documented history from
+later hypotheses.
+Current code cannot establish original intent.
 
-## Establish context and convention
+## Create or restructure a record
 
-Before choosing a format or drafting, account for every prerequisite the reasoning uses:
-actors, system boundaries, baseline, states, invariants, forces, constraints,
-scope, and causal relationships.
-For each, define it before use, link a stable source for the same audience and
-scope, or omit it only if it cannot affect evaluation.
-Preserve supplied project-specific definitions that carry these distinctions.
-Team familiarity and length limits do not make necessary context optional.
+Follow local filenames, ordering, markup, status vocabulary, and templates.
+Report conflicting conventions.
+For numbered records, use the highest number plus one and never reuse a number.
+Without precedent use `design/YYYY-MM-DD-slug.md` with the decision date
+and a short lowercase slug.
+Create the directory with the first record.
+Add indexes or bootstrap material only by request or convention.
 
-Inspect `.adr-dir` first; use its directory unless governing instructions conflict.
-Otherwise inspect repository instructions, records, indexes, and common locations:
+Read [Format variants](references/format-variants.md) for structure, depth,
+status, and optional sections.
+Use a title that identifies the choice in a list of decisions.
+Give readers the baseline, actors, constraints, and project-specific meanings
+before the reasoning depends on them.
+Define each necessary premise or link a stable source for the same audience
+and scope, even under a word limit.
+Make the decision, rationale, scope, and material consequences clear,
+including unchanged behavior that limits the decision.
+Separate observed conditions, inferences, and proposed or binding choices.
+When current practice is unknown, describe the decision's scope and drivers.
+Neither a proposal nor its expected costs establish what happens today.
+Describe gaps in the available evidence without inferring what others did
+or documented elsewhere.
+Never infer consensus or invent a tradeoff to complete a template.
 
-```text
-adr/  design/  notes/  docs/adr/  doc/adr/
-```
+Use the smallest faithful code shape for relevant named structure,
+a plain-text diagram for difficult ownership, flow, or state transitions,
+and a table for shared dimensions.
+Keep established names and types, mark omissions in the source language,
+and label proposed or illustrative code.
 
-Repository evidence governs location, filenames, order, headings, status vocabulary,
-and markup.
-Report conflicting evidence instead of adding another convention.
-Without precedent, use `design/YYYY-MM-DD-slug.md`: decision date and a short,
-lowercase decision slug.
-For existing `NNNN-slug.md` records, use the highest number plus one; never reuse one.
-Create the directory with the first needed record.
-Add indexes, bootstrap records, or infrastructure only when requested or required
-by repository convention.
+Default to ASD-STE100 Simplified Technical English.
+Use active voice when the actor is known, simple verbs, consistent terms,
+clear nouns, and vertical lists for complex sets.
+Prefer descriptive sentences of at most 25 words.
+Keep one topic and at most six sentences per paragraph.
+Avoid contractions, idioms, metaphors, and ambiguous `should`.
+Preserve technical meaning if a language rule would distort it.
+Claim formal compliance only after checking the current official standard
+and controlled dictionary.
 
-When creating or restructuring a record, read
-[Format variants](references/format-variants.md)
-for fallback structure, compact records, optional sections, and lifecycle metadata.
-
-## Preserve evidence and history
-
-Establish the decision, facts and constraints, rationale, material consequences,
-and whether the decision remains active.
-Separate observations, supported inferences, and recommendations.
-State material evidence gaps or omit unsupported claims; do not invent alternatives,
-motives, consensus, confidence, status, consequences, or historical conditions.
-Label proposed behavior as proposed.
-Current code does not prove original rationale.
-Generally capture decisions from now onward; write a retrospective only when
-requested, using evidenced history and labeling later hypotheses.
-
-Write while the decision is being made, usually Proposed before implementation.
-If documentation begins later, record the current evidenced decision now.
-Proposals may change; accepted and rejected decisions and rationale are history.
-
-When direction changes:
-
-1. Create a new ADR with the new context and decision; link to the old record.
-2. Once the new decision is accepted, mark the old record Superseded and link back.
-
-Preserve an implemented accepted record's historical claim despite urgency,
-authority, churn, or a preference for one file.
-Wording corrections may preserve that claim; status and links may advance.
-Add later observations only when dated and supported by local convention.
-
-## Make the decision readable
-
-Lead with the decision or practical effect.
-Use stable names, define unfamiliar terms, and state actors, conditions, causes,
-scope, and material unchanged paths.
-Match modality to lifecycle and authority: label proposals and state accepted
-choices or constraints unambiguously.
-Avoid `should` when it could make a binding decision sound like advice.
-
-Use ASD-STE100 Simplified Technical English by default:
-
-- Active voice unless the actor is unknown; simple verbs and consistent meanings.
-- Descriptive sentences preferably at most 25 words; one topic and at most six
-  sentences per paragraph.
-- No contractions, idioms, metaphors, or rhetorical flourish.
-- Vertical lists for complex sets; named nouns instead of ambiguous pronouns.
-
-Preserve technical meaning over a language rule that would distort it.
-Claim formal compliance only after validation against the current official
-standard and controlled dictionary.
-
-| Reader needs to inspect | Use |
-| --- | --- |
-| A material named code entity whose syntax shows a relevant relationship | The smallest faithful code shape, followed by semantics and rationale. |
-| Ownership, flow, states, or handoffs harder to follow in prose | A small plain-text diagram. |
-| Repeated fields across alternatives | A comparison table. |
-
-Preserve established names, spelling, types, and ownership; elide unrelated code
-with a language-native comment and label proposed or illustrative code.
-Keep representations consistent with the prose and explain what they establish.
-Include low-level mechanisms only when needed to understand, evaluate, or safely
-change that detail.
-
-## Check or consult a record
-
-Read as an unfamiliar future maintainer: can the reader find the decision and scope,
-understand prerequisites before the reasoning, distinguish evidence from inference
-and active decisions from history, see material benefits, costs, and neutral effects,
-understand retained representations, and judge changed conditions?
-Remove irrelevant content; template completion does not establish reader completeness.
-
-When consulting ADRs, read relevant records fully and follow lifecycle links.
-Report conflicts between an active ADR and current code without silently changing
-either; rejected and superseded decisions are not current constraints.
+Read the record on its own.
+Can a newcomer tell what changed, why the choice fit, and which conditions
+would justify revisiting it?

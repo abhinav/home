@@ -70,18 +70,12 @@ Acceptance and References after Consequences.
 Implementation tasks, rollout steps, and test procedures belong in their owning
 artifact, linked when useful; detail alone does not justify an Implementation Plan.
 
-## Lifecycle and analysis
+## Evaluate the choice
 
-Use repository status vocabulary, commonly Proposed, Accepted, Rejected,
-Deprecated, or Superseded.
-Preserve the reason a proposal was rejected.
-New evidence belongs in a new proposed ADR linked to the rejected record.
-Follow the main skill's supersession procedure without changing historical rationale.
-Status tracks decision lifecycle; Acceptance evaluates implementation results.
-Changed acceptance evidence alone does not change the decision.
+Status describes the decision's lifecycle.
+Acceptance describes how to assess the implementation.
+New acceptance evidence alone leaves the decision in force.
 
-Compare alternatives against the same drivers with fair evidence for each;
-omit alternatives that do not help future evaluation.
-Consequences describe the context the decision creates, not implementation tasks.
-Include positive, negative, and neutral effects when material, without manufacturing
-one of each for symmetry.
+Compare supported alternatives against the same drivers.
+Include material benefits, costs, risks, and neutral effects without forcing
+symmetry.
