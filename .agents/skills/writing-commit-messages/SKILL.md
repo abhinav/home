@@ -10,200 +10,108 @@ description: >
 
 # Writing commit messages
 
-Apply `prose-writing` for explanation and representation choices
-and `prose-formatting` for source conventions.
-The artifact-specific rules here govern their application to commit and PR text.
+Apply `prose-writing` and `prose-formatting` with the conventions below.
+A reviewer has the diff but may know nothing of the investigation.
+A future maintainer needs to find the change and judge whether to keep,
+modify, or revert it.
 
-## Build the explanation the reader needs
+## Decide what the change needs to explain
 
-Give reviewers enough context to assess one coherent change
-and future maintainers enough to find, evaluate, change, or revert it.
-Both can inspect source; do not assume they repeated the investigation.
-Supply the baseline behavior and causal relationships needed to evaluate the diff;
-source availability is not the reader's prior knowledge.
+Recover the reason for the change from the request, discussion, investigation,
+or history and check the result against the final diff.
+Even a mechanical update can have a selection rule or motivating failure
+that the diff cannot reveal.
+Reconsider the commit boundary if the change has no coherent outcome.
 
-Before drafting, recover the supported explanation from the request,
-investigation, and discussion: affected behavior, motivating condition
-and consequence, and how the final change addresses them within its limits.
-Build the explanation from those relationships;
-verify its accuracy and scope against the final diff.
-Discard superseded proposals and conversation-specific material.
+A commit explains its own change.
+A PR description explains the full review scope.
+Carry the explanation forward for a single commit and synthesize the
+combined outcome for several.
+On revision, reassess the whole subject and body against the current diff,
+including any text inherited from a template or earlier message.
 
-Use a body when the subject alone leaves the reader to reconstruct the problem,
-mechanism, reason for the chosen behavior, or a material constraint, tradeoff,
-compatibility boundary, or observation needed to understand and evaluate the outcome.
-Relationships can earn space even when their component facts appear in the diff.
-Otherwise use a subject-only message.
-For mechanical changes, first check the request, issue, maintenance policy,
-or history for purpose or selection criteria absent from the diff:
-a dependency refresh may follow a release policy or address a particular failure.
-Do not manufacture a body from edit inventories or unrelated non-changes.
-If no coherent outcome fits, reconsider the commit boundary.
+Use the subject alone if it conveys everything needed to assess the change.
+Otherwise lead the body with the problem or reason.
+Show how the previous behavior produces the consequence, including why
+any apparent safeguard still permits it.
+When moving from motivation to the change, mark the transition in the body
+with wording such as “The scheduler now …” or a heading.
+A reader should be able to distinguish what already worked, what this
+change introduces, and what remains future work.
 
-Lead the body with the needed consequence or reason.
-Introduce the affected system, baseline behavior, actors, and unfamiliar terms
-before reasoning from them.
-Include context and unchanged behavior that explain the need for the change.
-If an existing guarantee, limit, or safeguard appears to address the problem,
-explain what it governs and how the motivating condition still occurs;
-calling it insufficient does not explain why.
-When order matters, retain actions and handoffs that explain how old behavior
-causes the consequence and how the change addresses it.
-A mechanism list or generic benefit cannot replace that explanation.
+Keep the relationships readers would have to reconstruct even if the facts
+are visible in the diff.
+Include the commands, flags, keys, statuses, errors, or other public names
+they need to use or recognize the behavior.
+Distinguish routine use from maintenance, migration, or recovery when actions
+differ.
+Include internal details, unchanged paths, and tradeoffs when they explain
+a constraint, choice, failure, or limit on the change.
+For test-only changes, explain the invariant and the risk previously missed.
 
-When the body explains both the motivation and the change, introduce what
-the patch adds, removes, or changes with an explicit transition.
-Use wording such as “The scheduler now ...” or a heading that marks the
-start of the change explanation.
+## Make the subject searchable
 
-Choose the representation before compressing.
-Retain a code shape, example, or comparison that still exposes a relationship
-the new reader needs, adapting it to the destination's supported form.
-Trim setup and repetition, preserving the relationship.
-Do not replace useful explanation with labels merely to shorten it.
-A short causal paragraph suffices when it carries the reader's task.
+Use a lowercase prefix and a sentence-case imperative stating the outcome.
 
-Include public names or readable syntax needed to discover, invoke, configure,
-or observe behavior: commands, flags, keys, input forms, statuses, or errors.
-Include internal names and details that explain a failure, constraint,
-surprising choice, or review boundary.
-Omit details whose removal leaves the causal explanation
-and reader decisions intact.
-Distinguish normal use from explicit maintenance, migration, or recovery
-when it changes what readers should do or expect.
-Locate this commit's responsibility in a larger effort only as needed;
-distinguish future behavior from what this change implements.
+| Scope | Subject |
+| --- | --- |
+| Single project | `component: Imperative summary` |
+| Whole project in a multi-project repository | `project: Imperative summary` |
+| Component in a multi-project repository | `project/component: Imperative summary` |
 
-Qualifications earn space when they limit a claim or change a reader's decision.
-Remove unchanged-path disclaimers unless the text otherwise implies that path changed.
-When evidence is missing, narrow the claim, retain material uncertainty,
-or obtain context; do not invent a plausible story.
+Choose the established name of the area whose behavior changes.
+Use architecture, repository guidance, and nearby history to resolve
+differences between ownership and file location.
+Omit the prefix only if no narrower stable area exists and the summary
+identifies the system.
+Keep the terms someone searching history would use to distinguish this
+change, including a new name in the summary when relevant.
+Prefer fewer than 50 characters and never exceed 72.
 
-## Identify the outcome in the subject
+## Explain behavior with evidence
 
-A subject locates the change and states its outcome.
-Use the form that matches the repository and affected area:
+Use a concrete observation in place of a generic account of the same
+problem or result.
+When the same input demonstrates a failure and its repair, give both
+observed outcomes so the reader can assess the difference.
+Omit observations that only confirm behavior already explained.
+For raw input or output, regression comparisons, manual probes,
+measurements, or uncertain behavior, read
+[Behavioral evidence](references/evidence-and-validation.md)
+to decide what the evidence establishes and what to quote.
+Preserve the input, assertion, output, command, or link needed to assess it.
 
-- In a single-project repository, use `component: Imperative summary`.
-- In a multi-project repository,
-  use `project: Imperative summary` for a project-wide change
-  and `project/component: Imperative summary`
-  for a component-specific change.
+Perform required checks.
+Their status belongs in CI or the handoff.
+Exclude coverage summaries, test plans, check and deployment status,
+reasons checks could not run, command inventories, and promises about CI
+from commit and PR text.
+Remove template sections and placeholders that ask only for such reporting.
+Apply this distinction throughout the message, including copied text.
 
-Use a lowercase prefix and sentence-case imperative summary.
-First identify the area whose behavior changes;
-use its concise, stable name as the prefix, establishing vocabulary
-from architecture, repository instructions, and nearby history.
-Changed paths only support this choice; when a path names a different area,
-use the area owning the changed behavior.
-Omit the prefix only when no narrower stable area exists
-and the summary locates the affected system.
+## Format the complete message
 
-After the prefix, state the distinguishing result imperatively.
-Use stable terms readers would search for in nearby history, including the affected
-system, package, component, command, or user-facing behavior when it improves discovery.
-The prefix cannot displace terms identifying the outcome.
-A new name usually belongs in the summary, not the prefix;
-readers could not have searched for it before this change.
+Separate subject and body with a blank line.
+Start each body sentence on a new source line.
+Wrap divisible prose at meaningful boundaries within 72 characters.
+Keep indivisible identifiers and links intact.
 
-Prefer a subject shorter than 50 characters
-and keep it at or below 72 characters.
-When shortening it, preserve the terms that distinguish this change
-from nearby history.
-
-## Keep evidence within the explanation
-
-Commit and PR text explains the change; verification reporting and release
-status belong in CI or the task handoff.
-Do not add validation sections, test plans, or equivalent reporting blocks,
-including when adapting a repository template or carrying forward a message.
-Continue performing the checks required by the task.
-
-Use observations within the explanation: an observed failure can establish
-the problem, and a scoped measurement can quantify a design consequence.
-Describe the system's behavior under the relevant conditions;
-retain methods or environments only when they change what the result establishes.
-When an observation supplies the problem or result,
-use it instead of a generic account of that behavior,
-so the reader encounters it once.
-Omit observations that only confirm behavior already explained;
-keep what the reader otherwise could not explain or assess.
-Test-only changes should explain the invariant and previously unrepresented risk;
-name cases only when they define that boundary.
-
-When using raw input or output, regression comparisons, manual probes,
-measurements, or uncertainty about behavior,
-read [Behavioral evidence](references/evidence-and-validation.md)
-for interpreting and preserving their evidentiary scope.
-Retain the input, assertion, output, command, or link needed to assess the claim.
-
-Omit test-coverage summaries and test, CI, formatter, linter, build,
-deployment, and patch-hygiene status, including passed, failed, skipped, blocked,
-pending, or deferred status and reasons checks could not run locally.
-Omit command inventories and promises that CI will validate the change.
-Renaming this reporting as evidence, confidence, or limitations does not qualify it.
-
-## Prepare and review the complete artifact
-
-A commit message stands alone for its change.
-A PR description stands alone for the complete review scope:
-a single-commit PR normally carries forward the commit's explanation;
-a multi-commit PR synthesizes the aggregate outcome and context.
-Adapt useful content to a repository template,
-removing sections and placeholders that call only for excluded content.
-
-For revisions, reassess the subject and entire body against the current change.
-Preserve useful, supported explanation and replace stale claims
-in one coherent replacement, rather than appending corrections.
-Apply the same decisions when copying commit text into a PR
-or revising metadata without code changes.
-
-Before returning or supplying metadata to a tool,
-read each artifact without the conversation or work notes.
-Can the intended reader tell which behavior already existed
-and what this change introduces?
-Can they explain why the previous behavior permits the problem,
-how this change addresses it, and the material limits of that claim?
-For another kind of change, can the reader explain the reason for the outcome?
-Repair missing premises or representations before polishing the format.
-Mentioning each topic is insufficient when their relationships remain implicit.
-Remove evidence that adds no distinct support and excluded check reporting
-wherever it appears, then verify subject and source formatting.
-
-## Structure and format the message
-
-Use the smallest structure that exposes the explanation.
-A simple message may need one paragraph.
-When several independent concerns matter,
-use paragraphs, short headings, or a list so the reader can find them.
-Format a heading as sentence-case text on its own line
-with a matching hyphen underline and a blank line before the content:
+Use a short paragraph when it suffices.
+For several concerns, use paragraphs, lists, or sentence-case headings
+on their own lines with a matching hyphen underline and a blank line
+before the content.
+Use the underline instead of a colon after a heading.
 
     Recovery
     --------
 
-Do not use a colon-suffixed label in place of a heading.
-
-Use a list for an auditable set or for a sequence whose order matters,
-not as a flat inventory of edits or commands.
-One stable example can clarify a boundary;
-additional examples should change what the reader understands.
-
-Separate a body from the subject with a blank line.
-Prefer body lines at or below 72 characters
-and do not exceed 72 characters for divisible prose.
-Start each complete body sentence on a new physical line.
-Break a longer sentence at meaningful grammatical or structural boundaries,
-not merely where the line becomes full.
-
 Use inline code for identifiers, paths, flags, fields, and command names.
-An indivisible identifier or link may exceed the line limit;
-keep that exception local and wrap surrounding prose normally.
-Indent every line of a code block four spaces from the left margin,
-plus four per enclosing structure: a top-level block uses four,
-a block within a top-level list item uses eight.
-Use an indented block for a complete command needed to perform a procedure
-or reproduce evidence, or for multi-line output whose original text
-materially supports the problem or result.
-Keep command names, flags, and partial syntax inline.
-Place issue references and trailers after the explanatory body.
+Indent code blocks four spaces, plus four per enclosing structure.
+Use these blocks for complete commands needed to perform or reproduce
+something and for multiline output whose original form matters.
+
+Place issue references and trailers after the body.
+
+Before returning or supplying metadata to a tool, read the message alone.
+Can a reviewer explain why the change works and where its guarantees end?
+Check the subject, source formatting, and any remaining check reporting.
