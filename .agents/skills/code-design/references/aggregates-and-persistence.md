@@ -25,11 +25,15 @@ Repositories own retrieval and mapping while exposing domain state.
 Organize application-facing persistence around the state or aggregate it
 serves.
 Keep the backend as an implementation detail of that responsibility.
-The repository's contract can serve new operations on that state without
-importing the policy of an existing caller.
-A repository shared by several operations should express the stored facts
-and consistency guarantees those callers rely on.
-Implement atomic storage guards there and leave domain decisions with their owner.
+Expose stored facts and consistency guarantees without importing a caller's
+policy, even for the first operation.
+Keep queries, locks, atomic guards, commit, rollback, and contention retries
+inside storage.
+When a decision needs several record operations in one transaction,
+give its owner scoped access to those records.
+The operation chooses what to read and which writes to stage.
+Storage can run that logic as a callback and commit the selected writes
+without interpreting the operation's request or result.
 Rely on established write and query guarantees.
 Handle invalid persisted state at its owning boundary if the supported data
 or a compatibility requirement admits it.

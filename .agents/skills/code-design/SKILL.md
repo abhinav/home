@@ -103,6 +103,23 @@ Split a file or module for an independently explainable responsibility,
 lifecycle, invariant set, dependency boundary, or contract,
 not declaration kind, framework layer, or size.
 
+When designing or assessing a boundary, ask what each side must understand.
+The caller chooses how to use a capability.
+The provider owns the mechanics of delivering it.
+Express inputs, results, and guarantees in terms of that capability.
+Pass the facts it needs and let the caller interpret its results.
+Reuse types when both sides rely on the same meaning and contract.
+
+Even with one caller, keep the provider independent of that caller's workflow.
+Flag a dependency on a caller-specific request or reply even if the provider
+only reads a few fields or names the reply type just to pass it through.
+Choosing which of the caller's steps to run next also embeds that workflow
+in the provider, even when the caller implements every rule.
+
+When the caller needs to decide or act within a resource's lifetime,
+let the provider manage the resource and expose scoped operations.
+It can invoke a caller-supplied function and pass its result through opaquely.
+
 Distinguish who decides from who executes:
 
 - Domain behavior defines whether a change is allowed and what it means.
@@ -237,6 +254,8 @@ choosing layout or public signatures.
 
 Trace representative calls and a likely change through the complete design.
 Identify the decision's owner, what callers must know, and declarations changing together.
+Try changing only the caller's policy or reply format.
+If the capability stays the same, its implementation should stay unchanged.
 Repeated crossings to complete one operation or change one policy suggest fragmentation.
 Callers should change for a different requested operation or relied-on contract,
 not an internal representation or implementation change.

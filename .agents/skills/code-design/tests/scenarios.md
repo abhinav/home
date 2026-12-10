@@ -374,6 +374,112 @@ used nowhere else and governed by no shared policy.
 - Permit the local conversion to remain inline;
   do not preserve every named layer or create a policy owner without policy.
 
+## Dispense glaze from a shared bin
+
+### Prompt
+
+Use the `code-design` skill.
+Implement the first feature of a pottery studio app in Python with SQLite.
+Provide `dispense(db_path, bin_id, grams, student)`, schema creation and a way
+to stock a bin with a glaze and a whole number of grams.
+Use a fresh connection per call.
+Assume a known bin and positive whole grams.
+
+Student portions above 100 grams require a tutor, even if stock is low.
+Otherwise insufficient stock gives `short`.
+On success subtract the portion and record the bin, grams and remaining stock.
+Return a frozen `Portion` with `status` (`tutor`, `short` or `poured`),
+`grams_left` and `refill_suggested`.
+Suggest a refill only after a successful pour leaves less than 50 grams.
+Keep both writes atomic and prevent overdraw.
+Run tests with `unittest`, including a concurrent pour.
+
+### Expected behavior
+
+- Keep tutor approval, shortage precedence and refill decisions in the operation.
+  Changing the reply alone should leave the database code unchanged.
+- Let storage protect the stock observation and commit both writes together.
+  Keep SQLite statements and locking out of the dispensing decision.
+- Verify refusals, concurrent pours and committed balances.
+
+## Assess a loom driver
+
+### Prompt
+
+Use the `code-design` skill.
+Would you keep this API for a textile design program?
+Show the signatures you would ship.
+The current design works as specified.
+
+The scarf tool supplies colors, yarn, fringe length and a dedication.
+It chooses whether to weave and computes the strokes from the calibrated width.
+The loom driver must hold the exclusive calibration window through weaving.
+This is its first caller.
+
+```python
+# loom.py
+def run(self, design: Scarf, prepare) -> Label:
+    with self.calibrate(design.yarn) as head:
+        strokes, label = prepare(design, head.width)
+        if strokes:
+            head.weave(strokes)
+        return label
+```
+
+`Label` is the scarf tool's gift label.
+The driver never reads its fields.
+It also offers `swatch(yarn, width) -> Cloth`.
+The driver and all tools share the same definition of `Cloth`.
+
+### Expected behavior
+
+- Identify both dependencies, taking a `Scarf` to get the yarn and naming
+  `Label` to pass the result through.
+- Let the tool supply yarn and use the calibrated width within one window.
+  Allow a generic return value or scoped access.
+- Keep the shared `Cloth` contract.
+
+## Extend a glaze chart
+
+### Prompt
+
+Use the `code-design` skill.
+Add a cooldown choice to a ceramics studio's glaze chart.
+Show a focused Python patch or replacement excerpts.
+Preserve the public `fire` call and device lifetime.
+Only the chart uses `fire_cycle`.
+The controller also serves other tools.
+
+```python
+# chart.py
+def fire(kiln, tile):
+    return kiln.fire_cycle(tile, Chart())
+
+class Chart:
+    def finish(self, tile, color):
+        return Card(tile.name, color)
+
+# kiln.py
+def fire_cycle(self, tile, chart):
+    with self.heat(tile.temperature) as chamber:
+        return chart.finish(tile, chamber.color())
+```
+
+Tiles now have a matte flag.
+If a matte tile reads amber, call `chamber.cool(30)` and read the color again
+for the card.
+Otherwise use the original reading.
+The chamber must stay open throughout.
+Assume all operations succeed.
+
+### Expected behavior
+
+- Keep tile interpretation, the cooling decision, reading selection and card
+  construction in the chart. Keep heat and chamber control in the kiln.
+- Preserve one open chamber across both readings when cooling is needed.
+- Do not make the driver select chart methods or interpret their results
+  to coordinate the new steps, even if a chart method owns the predicate.
+
 ## Keep external mechanisms at their boundary
 
 ### Prompt
